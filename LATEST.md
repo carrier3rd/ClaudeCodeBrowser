@@ -18,6 +18,10 @@ Fork of nanogenomic/ClaudeCodeBrowser: Claude Code drives Firefox through an ext
   accepts it). web-ext 10.10.0 installed globally (npm). Signed by Mozilla as unlisted with the owner's AMO key (user
   env vars AMO_JWT_ISSUER / AMO_JWT_SECRET, read at sign time, never printed): dist\claudecodebrowser-1.4.0-signed.xpi
   (not committed). Installs permanently. To ship a change: bump version in manifest.json, rerun web-ext sign.
+- 2026-12-12 12:50 AM EST: signed .xpi installed in the claude-automation profile; end-to-end test passed
+  (browser_get_tabs via the server returned its tabs; read-only refusal works). The author's public AMO 1.0.0
+  (claudecodebrowser@ligandal.com), installed at 11:54 PM into the owner's normal profile before the review, removed
+  by the owner. Sessions started before the MCP add don't have the tools; new ones do.
 
 ## Not fixed (by design / known)
 - With scripts allowed, one script call can read any logged-in site: keep scripts off and use the separate profile.
