@@ -14,14 +14,19 @@ Fork of nanogenomic/ClaudeCodeBrowser: Claude Code drives Firefox through an ext
   allow_script_execution false, protected_approval human. Registered with Claude Code at user scope
   (`claude mcp add --scope user claudecodebrowser`, shows Connected). Firefox profile "claude-automation" created.
 
+- 2026-12-12 ~12:20 AM EST: extension ID changed to claudecodebrowser@carrier3rd (install.ps1 rerun so the helper
+  accepts it). web-ext 10.10.0 installed globally (npm). Signed by Mozilla as unlisted with the owner's AMO key (user
+  env vars AMO_JWT_ISSUER / AMO_JWT_SECRET, read at sign time, never printed): dist\claudecodebrowser-1.4.0-signed.xpi
+  (not committed). Installs permanently. To ship a change: bump version in manifest.json, rerun web-ext sign.
+
 ## Not fixed (by design / known)
 - With scripts allowed, one script call can read any logged-in site: keep scripts off and use the separate profile.
 - Protected-site check uses the last-seen URL, not the tab acted on. Read tools return password field values.
 - server.py keeps running after sessions (ports 8765/8766); end the python process if wanted.
 
 ## Use
-- Start Firefox with the separate profile: `firefox.exe -P claude-automation -no-remote`, then about:debugging ->
-  This Firefox -> Load Temporary Add-on -> extension\manifest.json (again after every Firefox restart).
+- Start Firefox with the separate profile: `firefox.exe -P claude-automation -no-remote`. The signed .xpi is installed
+  there once (drag it onto the window); no reload needed.
 - To let it click/type: set read_only false in safety.json. Scripts: allow_script_execution true (riskier).
 
 ## Uninstall

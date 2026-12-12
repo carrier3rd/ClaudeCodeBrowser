@@ -107,7 +107,7 @@ cat > "$FIREFOX_NATIVE_MANIFESTS_DIR/claudecodebrowser.json" << EOF
   "path": "$NATIVE_HOST_PATH",
   "type": "stdio",
   "allowed_extensions": [
-    "claudecodebrowser@ligandal.com"
+    "claudecodebrowser@carrier3rd"
   ]
 }
 EOF
