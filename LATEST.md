@@ -14,7 +14,7 @@ Fork of nanogenomic/ClaudeCodeBrowser: Claude Code drives Firefox through an ext
   allow_script_execution false, protected_approval human. Registered with Claude Code at user scope
   (`claude mcp add --scope user claudecodebrowser`, shows Connected). Firefox profile "claude-automation" created.
 
-- 2026-12-12 ~12:20 AM EST: extension ID changed to claudecodebrowser@carrier3rd (install.ps1 rerun so the helper
+- 2026-12-12 12:41 AM EST: extension ID changed to claudecodebrowser@carrier3rd (install.ps1 rerun so the helper
   accepts it). web-ext 10.10.0 installed globally (npm). Signed by Mozilla as unlisted with the owner's AMO key (user
   env vars AMO_JWT_ISSUER / AMO_JWT_SECRET, read at sign time, never printed): dist\claudecodebrowser-1.4.0-signed.xpi
   (not committed). Installs permanently. To ship a change: bump version in manifest.json, rerun web-ext sign.
