@@ -21,7 +21,7 @@ logger = logging.getLogger('ClaudeCodeBrowser.Headless')
 
 SCREENSHOTS_DIR = Path(os.environ.get(
     'CLAUDE_BROWSER_SCREENSHOTS_DIR',
-    '/tmp/claudecodebrowser/screenshots'
+    str(Path.home() / '.claudecodebrowser' / 'screenshots')
 ))
 SCREENSHOTS_DIR.mkdir(parents=True, exist_ok=True)
 

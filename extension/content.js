@@ -477,8 +477,9 @@
         });
       }
 
-      approveBtn.addEventListener('click', () => finish(true, false));
-      denyBtn.addEventListener('click', () => finish(false, false));
+      // Only trusted (real user) clicks count: page scripts can call .click() on this banner.
+      approveBtn.addEventListener('click', (e) => { if (e.isTrusted) finish(true, false); });
+      denyBtn.addEventListener('click', (e) => { if (e.isTrusted) finish(false, false); });
       setTimeout(() => finish(false, true), timeoutMs);
     });
   }

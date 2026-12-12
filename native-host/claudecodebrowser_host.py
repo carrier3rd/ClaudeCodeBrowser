@@ -40,7 +40,7 @@ if LOG_FILE.exists() and LOG_FILE.stat().st_size > 5 * 1024 * 1024:
     LOG_FILE.rename(backup)
 
 logging.basicConfig(
-    level=logging.DEBUG,
+    level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s',
     handlers=[
         logging.FileHandler(LOG_FILE),
@@ -360,7 +360,7 @@ def handle_local_command(message):
 
             # Use configurable screenshots directory (default: /tmp/claudecodebrowser/screenshots)
             # This ensures screenshots are accessible from any mount point (e.g., /mnt/backup/)
-            default_dir = Path('/tmp/claudecodebrowser/screenshots')
+            default_dir = (Path.home() / '.claudecodebrowser' / 'screenshots')
             screenshots_dir = Path(os.environ.get('CLAUDE_BROWSER_SCREENSHOTS_DIR', str(default_dir)))
             screenshots_dir.mkdir(parents=True, exist_ok=True)
 

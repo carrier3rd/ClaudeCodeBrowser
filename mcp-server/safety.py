@@ -301,6 +301,16 @@ class SafetyGuard:
             if matched:
                 if human_approved:
                     return None
+                if self.config.get('protected_approval', 'auto') == 'human':
+                    # No agent-side token path in human mode: only a real click on the banner approves.
+                    return {
+                        'success': False,
+                        'safety_decision': 'denied',
+                        'protected_url': check_url,
+                        'error': (f"{tool_name} targets a protected site ({check_url!r} matches "
+                                  f"pattern {matched!r}) and needs the human's approval in the browser, "
+                                  f"which was not given."),
+                    }
                 if confirm_token and self._consume_token(confirm_token, tool_name):
                     return None
                 token = self._issue_token(tool_name)

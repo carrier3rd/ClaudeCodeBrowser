@@ -106,7 +106,7 @@ WS_PORT = int(os.environ.get('CLAUDE_BROWSER_WS_PORT', '8766'))
 # Screenshots directory - configurable via environment variable
 # Default to /tmp/claudecodebrowser/screenshots (accessible from any mount point)
 # Can be overridden by setting CLAUDE_BROWSER_SCREENSHOTS_DIR
-DEFAULT_SCREENSHOTS_DIR = Path('/tmp/claudecodebrowser/screenshots')
+DEFAULT_SCREENSHOTS_DIR = (Path.home() / '.claudecodebrowser' / 'screenshots')
 SCREENSHOTS_DIR = Path(os.environ.get('CLAUDE_BROWSER_SCREENSHOTS_DIR', str(DEFAULT_SCREENSHOTS_DIR)))
 SCREENSHOTS_DIR.mkdir(parents=True, exist_ok=True)
 
